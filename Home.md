@@ -8,10 +8,10 @@ gradbars 将数据条、比较图、区间、堆叠和迷你趋势线放进正�
 
 | 页面 | 用途 |
 | --- | --- |
-| [[快速入门|Quick-Start]] | 安装宏包、编译第一张可视化表格 |
-| [[案例库|Examples]] | 图形选型、比较、CSV 和跨页表格 |
-| [[常见问题|FAQ]] | 列宽、缺失值、尺度、CSV 及编译排错 |
-| [[版本兼容说明|Version-Compatibility]] | v0.0.4 的可用接口、边界和升级原则 |
+| [快速入门](https://github.com/Tape5try/gradbars/wiki/Quick-Start) | 安装宏包、编译第一张可视化表格 |
+| [案例库](https://github.com/Tape5try/gradbars/wiki/Examples) | 图形选型、比较、CSV 和跨页表格 |
+| [常见问题](https://github.com/Tape5try/gradbars/wiki/FAQ) | 列宽、缺失值、尺度、CSV 及编译排错 |
+| [版本兼容说明](https://github.com/Tape5try/gradbars/wiki/Version-Compatibility) | v0.0.4 的可用接口、边界和升级原则 |
 
 ## 这一版能做什么
 

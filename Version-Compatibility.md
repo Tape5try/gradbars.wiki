@@ -2,7 +2,7 @@
 
 本 Wiki 首批页面适用 **v0.0.4，源码修订日期 2026-10-06**。参考提交固定为 [1b04916](https://github.com/Tape5try/gradbars/tree/1b04916ce78be010f485a5b97a9ea159c99743f4)，不以默认分支的最新开发代码作为本页依据。
 
-[[首页|Home]] · [[快速入门|Quick-Start]] · [[案例库|Examples]]
+[首页](https://github.com/Tape5try/gradbars/wiki/Home) · [快速入门](https://github.com/Tape5try/gradbars/wiki/Quick-Start) · [案例库](https://github.com/Tape5try/gradbars/wiki/Examples)
 
 ## v0.0.4 接口范围
 

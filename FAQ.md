@@ -1,6 +1,6 @@
 # 常见问题
 
-适用版本：**v0.0.4（2026-10-06）**。[[首页|Home]] · [[版本兼容说明|Version-Compatibility]]
+适用版本：**v0.0.4（2026-10-06）**。[首页](https://github.com/Tape5try/gradbars/wiki/Home) · [版本兼容说明](https://github.com/Tape5try/gradbars/wiki/Version-Compatibility)
 
 ## 为什么提示 Unknown key？
 

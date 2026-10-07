@@ -2,7 +2,7 @@
 
 适用版本：**v0.0.4（2026-10-06）**。以下片段放在加载 gradbars 后的 document 环境中；每个案例单独使用。
 
-[[快速入门|Quick-Start]] 提供完整文档外壳。
+[快速入门](https://github.com/Tape5try/gradbars/wiki/Quick-Start) 提供完整文档外壳。
 
 ## 图形选型
 

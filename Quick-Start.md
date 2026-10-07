@@ -1,6 +1,6 @@
 # 快速入门
 
-适用版本：**v0.0.4（2026-10-06）**。[[返回首页|Home]] · [[案例库|Examples]]
+适用版本：**v0.0.4（2026-10-06）**。[返回首页](https://github.com/Tape5try/gradbars/wiki/Home) · [案例库](https://github.com/Tape5try/gradbars/wiki/Examples)
 
 ## 1. 安装与版本确认
 
@@ -67,6 +67,6 @@ v0.0.4 有七种 theme：blue、teal、solid、gray、lbyellow、viblue、cyblu�
 
 gradtable 的 preset 可选 paper、report、mono；rules 可选 booktabs、rows、grid、none。例如 `\begin{gradtable}[preset=report,rules=rows]`。
 
-本版尚无 Heat 列、内置 academic/compact/dashboard 表格样式或表格 theme 键，详见[[版本兼容说明|Version-Compatibility]]。
+本版尚无 Heat 列、内置 academic/compact/dashboard 表格样式或表格 theme 键，详见[版本兼容说明](https://github.com/Tape5try/gradbars/wiki/Version-Compatibility)。
 
-下一步：[[案例库|Examples]] · [[常见问题|FAQ]]
+下一步：[案例库](https://github.com/Tape5try/gradbars/wiki/Examples) · [常见问题](https://github.com/Tape5try/gradbars/wiki/FAQ)
