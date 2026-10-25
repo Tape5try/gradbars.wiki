@@ -1,58 +1,51 @@
 # 常见问题
 
-适用版本：**v0.0.4（2026-10-06）**。[首页](https://github.com/Tape5try/gradbars/wiki/Home) · [版本兼容说明](https://github.com/Tape5try/gradbars/wiki/Version-Compatibility)
+适用版本：**v1.1.0**。[首页](Home) · [快速入门](Quick-Start)
 
-## 为什么提示 Unknown key？
+## 安装后为什么仍提示 Unknown key？
 
-先核对编译日志中的宏包版本及实际加载路径。主 .tex 文件旁的旧 gradbars.sty 可能覆盖发行版中的新包。
+先运行 `kpsewhich gradbars.sty` 并查看日志中的日期和版本。项目旁旧模块会覆盖新安装。必须同时更新全部 22 个 `.sty` 文件，不要混装版本。可选接口还需在导言区加载对应库，如 `\usegradbarslibrary{distribution,legend,reports}`。
 
-本版没有 data、sort、filter、type=heat、spark type、aggregate、scale group 等后续版本接口。不要把开发分支的示例直接用于 v0.0.4。
+## 每个单元格都要重复选项吗？
 
-## 为什么同列条形不可直接比较？
+不需要。普通表格用 `\gradbarscolumn*{G}{max=1,width=18mm,precision=3}` 后，数字列只填数值，表头用 `\gradbarshead`。也可用 `\gradbarssetup` 复用设置，或选择原生 `gradtable`。[完整示例](Quick-Start)
 
-数值可比要求 min、max、width 相同。只统一颜色不等于统一量程。v0.0.4 的 gradtable 列用 options 显式设置范围；CSV 可用 gradbarscsvstyle 为一整列生成共享范围。
+## 图例为什么出现 missing？
 
-固定图形范围要求 min 不大于零、max 为正。百分比格式要求 min=0；value format=percent 表示相对于 max 的比例，unit 只附加单位文字。
+它是默认显示的缺失值说明，并非编译错误。若当前图例无需该项，在 `\gradheatlegend` 或 `\gradlegenduse` 中设置 `legend missing=false`。实际数据中的 `NA` 不会因此变成零或被补齐。
 
-## 缺失值能写成零吗？
+## 两端配色能自定义吗？
 
-不能。零是有效观测，会影响范围和排名；NA 表示没有观测。gradrow 应为每列提供一个字段，用 NA 保留缺失数字的位置。
+可以，设置 `heat low color`、`heat center color` 和 `heat high color`。也可直接用 `heat palette=purple-teal` 等八种预设；显式颜色放在预设之后可覆盖它。[配色与共享图例](Distributions-and-Legends)
 
-CSV 的空数字字段也表示缺失，默认映射 NA、N/A、null。文本取值不自动把这些字符替换成缺失符号。
+## 表格间距大、图形太小怎么办？
 
-## 标签太长或表格超宽怎么办？
+先调整 `column sep`、`row stretch`、`row padding`，以及文本/图形/标签宽度。哑铃可用 `track color=black!40,stem width=.9pt` 增强轨道和连线。箱线图可增加 height，但极端离群值压缩箱体是线性尺度效果，不宜静默删去离群点。
 
-为文本列、图区和数字标签分别预留空间。可设置表格 width、列 width/weight，以及 graphic width、label width、text width。数字精度和单位也会增加标签宽度。
+## 同列图形为何不能直接比较？
 
-设置总宽度时，固定列和标签先占空间，再分配剩余空间；weight 只影响可伸缩部分。总宽度小于最低所需宽度会报错，应该增大宽度、减少间距或简化标签。
+同一指标需要相同范围和图形尺寸。用固定 min/max、`scale=column` 或命名 `scale group`。每行自动趋势范围主要比较形状；跨表使用命名固定尺度。只有在保留共同零点时，条长才直接表示从零开始的大小。
 
-不要把超宽表格一律缩到很小字体；先确认需要展示哪些指标。
+## 缺失值、空白和零有什么区别？
 
-## CSV 为什么报错？
+零是有效观测，参与范围、排名和汇总；`NA` 是缺失。普通收集列的星号接口将字面空白保留为空，不发出缺失图形；无星号接口保留旧行为，将空输入按缺失处理。原生表格仍应按列提供字段。
 
-- 表头必须非空且唯一，字段名精确匹配并区分大小写。
-- 数据行字段数必须与表头一致。
-- 字段含逗号时用双引号包裹；字段中的引号用两个双引号表示。
-- 只支持逗号分隔、单行字段，不支持字段内换行。
-- 数字用十进制字面量，不把单位、千位分隔或公式写入数字字段。
-- 行号从 1 开始，不包含表头。
+## 百分比和单位会改变原始统计吗？
 
-确认编译工作目录能找到 CSV。普通 LaTeX 文档应先在主文件旁使用一个小数据文件验证路径。
+格式化不改变原始数据。`unit` 附加单位文字；`value format=percent` 表示相对于百分比基数的比例，默认基数为 max。百分比要求 min=0 和有效正基数；自动范围扩展与显式 `percent base` 规则见手册。不能把单位或公式混入数字字段。
 
-## 为什么 long=true 不能放进浮动体？
+## CSV 支持科学计数或筛选排序吗？
 
-跨页模式使用 longtable，需要在单栏正文中运行。浮动体和 minipage 无法跨页，双栏模式也不适合这一接口。普通非跨页 gradtable 可以放入浮动体。
+支持十进制和 e/E 科学计数数值，支持 data/source 绑定及筛选、稳定排序、limit、汇总。表头须唯一且非空；含逗号字段用双引号；只支持单行字段。字段按字符读取，不执行 TeX。[表格与 CSV](Tables-and-CSV)
 
-## 最佳值为什么不等于最长的条？
+## long=true 为什么不能放进 table 浮动体？
 
-条长表示数值，指标优劣由 better 指定。耗时等指标可用 better=lower。mark=both 的次佳是第二个不同的有效数值；并列最佳都会加粗，缺失不参与排名。
+跨页表格需放在单栏正文中，不能放入浮动体或 minipage。普通非跨页表格可用 center 或浮动体居中。重复图形表头和 Tagged PDF 结构另有工具链约束。
 
-## 自动替代文本为什么没有出现在普通 PDF 中？
+## 自动替代文本和完整表格标记是一回事吗？
 
-文档必须先启用 PDF tagging，发行版还要提供所需的 TikZ 标记接口。accessibility=auto 是默认值；artifact 将图形作为装饰；off 交由外层控制。宏包不会自行开启文档标记。
+不是。图形自动描述需要文档先启用 PDF tagging。完整 tabularray 结构需显式启用 `\gradtblrtagging`，指定表头和语义；带重复表头的 tagged longtblr 需要 LuaLaTeX。图形有替代文本不代表整份文档符合 PDF/UA。[无障碍范围](https://github.com/Tape5try/gradbars/blob/v1.1.0/docs/accessibility.md)
 
-提供替代文本不等于整份文档符合 PDF/UA。图形位于已有 TikZ 图内时，给外层图形写描述。
+## 报告问题需要提供什么？
 
-## 报告问题需要什么？
-
-在 [Issues](https://github.com/Tape5try/gradbars/issues) 提供：版本与日期、编译引擎及发行版、完整最小 .tex 示例、必要的示例 CSV、错误日志。使用模拟数据替代不宜公开的内容。
+在 [Issues](https://github.com/Tape5try/gradbars/issues) 提供版本与日期、实际加载路径、引擎和发行版、最小完整文档、必要的模拟 CSV 及错误日志。

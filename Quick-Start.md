@@ -1,72 +1,77 @@
 # 快速入门
 
-适用版本：**v0.0.4（2026-10-06）**。[返回首页](https://github.com/Tape5try/gradbars/wiki/Home) · [案例库](https://github.com/Tape5try/gradbars/wiki/Examples)
+适用版本：**v1.1.0（2026-10-25）**。[首页](Home) · [案例库](Examples)
 
-## 1. 安装与版本确认
+## 1. 安装完整模块
 
-从 [v0.0.4 标签](https://github.com/Tape5try/gradbars/tree/v0.0.4) 下载源码，把 gradbars.sty 放在主 .tex 文件旁；也可使用发行版安装的包，但先核对它的版本。
+支持 LaTeX 2025-11-01+、expl3 2025-12-29+ 和 PGF/TikZ 3.1.11a+。当前安装来源以 [GitHub v1.1.0 Release](https://github.com/Tape5try/gradbars/releases/tag/v1.1.0) 为准。
 
-编译日志应显示宏包日期和版本。本文针对源码声明：
+任选一种方式：
 
-```latex
-\ProvidesPackage{gradbars}[2026/10/06 v0.0.4 Inline data bars for LaTeX]
-```
+1. 下载标签源码，将 `sty/` 下全部 **22 个 `.sty` 文件**一起放到主 `.tex` 文件旁。
+2. 下载 Release 的 `gradbars-ctan.zip`，解压后在其中的 `gradbars/` 目录运行 `tex gradbars.ins`，得到完整模块。
 
-依赖包括 TikZ/PGF、expl3、xparse、collcell、array、booktabs、colortbl 和 longtable。宏包本身不要求中文字体，也不要求 shell escape。
+长期使用时，将完整模块放入 `TEXMFHOME/tex/latex/gradbars/`。先执行 `kpsewhich -var-value=TEXMFHOME` 确认路径；按发行版要求刷新文件名数据库。不要只复制 `gradbars.sty`，也不要混装不同版本的模块。
 
-## 2. 一张完整的可视化表格
+用 `kpsewhich gradbars.sty` 检查实际加载位置，编译日志应显示 `2026/10/25 v1.1.0`。项目目录中的旧文件可能优先于 TEXMF。
 
-保存为 demo.tex，使用 pdfLaTeX、XeLaTeX 或 LuaLaTeX 编译：
+## 2. 第一张可视化表格
+
+以下完整文档可用 pdfLaTeX、XeLaTeX 或 LuaLaTeX 编译：
 
 ```latex
 \documentclass{article}
 \usepackage{gradbars}
-\setlength{\parindent}{0pt}
 \begin{document}
-\begin{gradtable}[width=\linewidth,header align=c,
-  label width=12mm,column sep=6pt]
+\begin{center}
+\begin{gradtable}[align=c,header align=c,width=\linewidth]
   \gradcolumn{method}{Method}
-  \gradcolumn[type=bar,weight=2,mark=both,
+  \gradcolumn[type=bar,mark=both,
     options={max=100,precision=1}]{score}{Score}
-  \gradcolumn[type=number,width=22mm,mark=best,
+  \gradcolumn[type=number,mark=best,
     options={better=lower,precision=1}]{time}{Time / ms}
-  \gradrow{Method A,82.4,14.8}
-  \gradrow{Method B,91.6,18.2}
-  \gradrow{Method C,87.3,11.5}
+  \gradrow{Baseline,72.4,18.2}
+  \gradrow{Proposed,92.7,11.5}
   \gradrow{Pending,NA,NA}
 \end{gradtable}
+\end{center}
 \end{document}
 ```
 
-- gradcolumn 声明列，列标识必须唯一。
-- gradrow 的字段按列顺序填写，不需要手写 `&` 或 `\\`。
-- Score 越高越好；Time 通过 better=lower 选择越低越好。
-- mark=best 将最佳值加粗；mark=both 还将次佳值加下划线。并列值会同时标记。
-- NA 表示缺失。文本含逗号时，用花括号保护整个字段，例如 `\gradrow{{Compact, tuned},81.6,88}`。
+`mark=both` 标记最佳与第二个不同的有效数值；并列值同时标记。`better=lower` 表示越低越好。`NA` 是缺失，零仍是有效观测。中文内容可改用 `ctexart` 和 XeLaTeX。
 
-## 3. 只在现有表格中加一个数据条
+## 3. 普通表格只写数字
 
 ```latex
-\begin{tabular}{@{}ll@{}}
-  Method A & \gradbar[width=30mm,max=100]{72}\\
-  Method B & \gradbar[width=30mm,max=100]{90}\\
-  Pending  & \gradbar[width=30mm,max=100]{NA}\\
+\documentclass{article}
+\usepackage{gradbars,booktabs}
+\gradbarscolumn*{G}{min=0,max=1,width=18mm,
+  precision=3,theme=gray,height=3ex}
+\begin{document}
+\begin{center}
+\begin{tabular}{lGG}
+\toprule
+Method & \gradbarshead{Precision} & \gradbarshead{Recall}\\
+\midrule
+Alpha & 1.000 & 0.968\\
+Beta & & 0.750\\
+Zero & 0 & NA\\
+\bottomrule
 \end{tabular}
+\end{center}
+\end{document}
 ```
 
-单图共享设置可用 `\gradbarssetup{width=30mm,max=100,precision=1}`。设置遵循 TeX 分组；单次调用的选项可以覆盖相应设置。
+`\gradbarscolumn*` 提供格内居中标签。字面空格保持空白并预留图形宽度，`NA` 显示缺失。表头用 `\gradbarshead` 绕过数字收集。选用尚未定义的单个 ASCII 字母作为列名；无需手写 `collectcell`。
 
-## 4. 配色与布局
+## 4. 按需加载
 
-v0.0.4 有七种 theme：blue、teal、solid、gray、lbyellow、viblue、cyblu。单色填充使用 color；后写的颜色参数覆盖前面的主题设置。
+默认加载 `stack,spark,heat,csv,table` 五个库。`distribution`、`legend`、`reports` 需要显式加载：
 
 ```latex
-\gradbar[theme=teal]{72}
-\gradbar[color=gold]{72}
+% 放在导言区
+\usepackage{gradbars}
+\usegradbarslibrary{distribution,legend,reports}
 ```
 
-gradtable 的 preset 可选 paper、report、mono；rules 可选 booktabs、rows、grid、none。例如 `\begin{gradtable}[preset=report,rules=rows]`。
-
-本版尚无 Heat 列、内置 academic/compact/dashboard 表格样式或表格 theme 键，详见[版本兼容说明](https://github.com/Tape5try/gradbars/wiki/Version-Compatibility)。
-
-下一步：[案例库](https://github.com/Tape5try/gradbars/wiki/Examples) · [常见问题](https://github.com/Tape5try/gradbars/wiki/FAQ)
+只用基础图形可选 `\usepackage[libraries=none]{gradbars}`。后续库加载也必须放在导言区。

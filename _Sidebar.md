@@ -1,11 +1,14 @@
 ## gradbars Wiki
 
-**v0.0.4 · 2026-10-06**
+**v1.1.0 · 2026-10-25**
 
-- [首页](https://github.com/Tape5try/gradbars/wiki/Home)
-- [快速入门](https://github.com/Tape5try/gradbars/wiki/Quick-Start)
-- [案例库](https://github.com/Tape5try/gradbars/wiki/Examples)
-- [常见问题](https://github.com/Tape5try/gradbars/wiki/FAQ)
-- [版本兼容说明](https://github.com/Tape5try/gradbars/wiki/Version-Compatibility)
+- [首页](Home)
+- [快速入门](Quick-Start)
+- [案例库](Examples)
+- [表格与 CSV](Tables-and-CSV)
+- [分布与图例](Distributions-and-Legends)
+- [扩展接口](Extensions)
+- [常见问题](FAQ)
+- [版本兼容说明](Version-Compatibility)
 
-[项目仓库](https://github.com/Tape5try/gradbars) · [CTAN](https://ctan.org/pkg/gradbars)
+[项目仓库](https://github.com/Tape5try/gradbars) · [下载 v1.1.0](https://github.com/Tape5try/gradbars/releases/tag/v1.1.0)

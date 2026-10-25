@@ -1,43 +1,40 @@
 # 版本兼容说明
 
-本 Wiki 首批页面适用 **v0.0.4，源码修订日期 2026-10-06**。参考提交固定为 [1b04916](https://github.com/Tape5try/gradbars/tree/1b04916ce78be010f485a5b97a9ea159c99743f4)，不以默认分支的最新开发代码作为本页依据。
+本 Wiki 当前适用 **v1.1.0，源码日期 2026-10-25**。对应 [GitHub 标签](https://github.com/Tape5try/gradbars/tree/v1.1.0) 和 [Release 附件](https://github.com/Tape5try/gradbars/releases/tag/v1.1.0)。旧 v0.0.4 指南保留在 Wiki 的 Git 历史中。
 
-[首页](https://github.com/Tape5try/gradbars/wiki/Home) · [快速入门](https://github.com/Tape5try/gradbars/wiki/Quick-Start) · [案例库](https://github.com/Tape5try/gradbars/wiki/Examples)
+## 工具链与安装
 
-## v0.0.4 接口范围
-
-| 领域 | 已支持 |
+| 项目 | 要求与范围 |
 | --- | --- |
-| 独立图形 | gradbar、gradstack、gradcompare、graddumbbell、gradrange、gradbullet、gradintervals、gradspark |
-| 表格 | gradtable、gradcolumn、gradrow、多级表头、分组、排名、跨页、命名样式和列定义 |
-| 表格列类型 | text、number、bar、bullet、interval、compare、dumbbell、stack、spark |
-| CSV | gradbarsloadcsv、gradbarscsvcell、gradbarcsv、gradbarscsvstyle、gradbarscsvtable |
-| 配色 | 七种 theme、九种原有单色、成组 palette、命名类别颜色和纹理 |
-| 替代文本 | alt、accessibility、开启 tagging 后的自动描述，以及测量阶段去重 |
+| LaTeX | 2025-11-01 或更新 |
+| expl3 | 2025-12-29 或更新 |
+| PGF/TikZ | 3.1.11a 或更新；默认及已提供渲染器 |
+| 引擎 | pdfLaTeX、XeLaTeX、LuaLaTeX |
+| 可选 siunitx | v3，使用相应格式化器时显式加载 |
+| 可选 tabularray | 2025C（2025-11-27）或更新 |
+| 运行模块 | 全部 22 个匹配版本的 `.sty`，包括可选适配器 |
 
-## 后续接口不属于本 Wiki 的适用版本
+中文手册使用 XeLaTeX；宏包自身不自动加载 ctex 或 fontspec。运行文档无需开启 shell escape。
 
-v0.0.4 不提供：
+## 默认库与可选库
 
-- gradtable 的 data、source、sort、filter、limit 原生 CSV 处理接口。
-- scale=column、include zero、scale padding、scale nice 或共享尺度组。
-- Heat 列、发散 Heat 中心值。
-- 柱形或 win-loss 趋势图；此版 gradspark 绘制折线。
-- gradsummary、aggregate 等自动统计汇总接口。
-- 后来新增的 violet/orange/forest 主题及 academic/compact/dashboard 内置表格样式。
+默认五库为 stack、spark、heat、csv、table。core 始终可用。`distribution`、`legend`、`reports` 需在导言区显式加载。tabularray 需额外 `\UseTblrLibrary{gradbars}`，宏包不会自动加载 tabularray。
 
-v0.0.4 可以通过 gradtablestyle 自定义表格样式，但没有上述后来预置的样式名称。
+## 与早期版本相比
 
-## 固定范围与数据输入
+v1.1.0 提供 CSV 原生绑定与选择、自动/命名共享尺度、Heat 发散色阶、柱形/win-loss 趋势、汇总，以及箱线图、共享图例、领域报告与扩展接口。旧版参数范围不能直接套用到新例子。
 
-固定图形范围使用 min<=0、max>0。输入是十进制字面量或展开为十进制数的宏；科学计数可以作为输出格式，但不是本版的输入语法。空输入和 NA 表示缺失。
+数字输入支持十进制与 e/E 科学计数，非零数量级受限于 1e-100 至 1e100；公式、NaN、无穷大和本地化分隔符不属于数字输入。显示精度不等于计算精度，内部数值精度仍有限。
 
-CSV 范围样式包含零；计算上限为零时使用 1，因而全负数列也保持正的上限。图形越界默认警告并截断，标签仍保留原值。
+v1 公开接口的兼容和弃用规则见[稳定接口契约](https://github.com/Tape5try/gradbars/blob/v1.1.0/docs/stability.md)。升级时更新完整模块集合，并保留可编译的旧例验证行为。
 
-## 升级原则
+## Tagged PDF 的验证范围
 
-安装后核对日志中的版本与加载路径，再使用相应版本的手册。更新宏包时保留一份可以编译的旧示例，用来比较输出与数据含义。
+已验证环境为 TeX Live 2026、LaTeX 2026-06-01、expl3 2026-09-09、tagpdf 1.0h（2026-10-08）和 tabularray 2025C。它是实际验证环境，不意味着所有较旧组合都支持相同标记行为。
 
-新的开发计划不等于已经发布或安装的能力。版本号各段是独立整数，可以有 v0.0.10、v0.0.11；不要按小数理解版本号。
+- 普通文档不自动启用 tagging；图形描述依赖 `\DocumentMetadata`。
+- 完整 tabularray 表结构需显式设置；短表在三个引擎验证。
+- 重复 tagged longtblr 表头需 LuaLaTeX，默认重复副本为 artifact；可显式选择逐页描述。
+- 跨页合并单元格、嵌套 tagged 表格和特定屏幕阅读器行为不在认证范围；完整 PDF/UA 需另行验证。
 
-本 Wiki 的参考链接固定到提交。未来新增版本指南时，应分别标明适用版本并交叉链接，避免覆盖旧版本的参数语义。
+后端 schema 1 当前覆盖 bar/Heat 标量，默认仍为 TikZ。[扩展接口](Extensions)
